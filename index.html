@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0a090c">
+<title>Witch / Infernalist — Minion Army · 1–20 (PoE2 1.0)</title>
+<style>
+:root{
+  --bg:#0a090c; --bg2:#100d14; --panel:#151119; --panel2:#1b1622;
+  --line:#2a2333; --line2:#3a3048;
+  --text:#eae3d7; --muted:#a094ad; --dim:#6f6579;
+  --gold:#d9b45c; --gold2:#f0d08a;
+  --ember:#ff7d3f; --blood:#c2453f;
+  --gem:#72e08f; --notable:#e8c27a; --item:#d99055; --asc:#b79bf0;
+  --radius:16px;
+  --shadow:0 24px 60px -34px rgba(0,0,0,.9);
+  --tip-bg:#151019; --tip-line:#4a3c22; --tip-shadow:0 20px 50px -20px rgba(0,0,0,.95);
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+}
+html[data-theme="light"]{
+  --bg:#f6f1e7; --bg2:#f1e9da; --panel:#fffdf8; --panel2:#fbf6ea;
+  --line:#ded3bf; --line2:#cbbc9f;
+  --text:#241e17; --muted:#6d6255; --dim:#8b8070;
+  --gold:#8a6a24; --gold2:#6f5316;
+  --ember:#b4441a; --blood:#9a322c;
+  --gem:#1d7a44; --notable:#8a5a12; --item:#9a4f1c; --asc:#6b4fb0;
+  --shadow:0 20px 50px -34px rgba(70,55,30,.35);
+  --tip-bg:#fffdf6; --tip-line:#bda366; --tip-shadow:0 18px 44px -20px rgba(70,55,30,.45);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(900px 500px at 80% -10%, rgba(139,122,216,.10), transparent 60%),
+    radial-gradient(800px 600px at -10% 20%, rgba(194,69,63,.07), transparent 60%),
+    radial-gradient(900px 700px at 50% 120%, rgba(255,125,63,.06), transparent 60%);
+  background-attachment:fixed;
+  transition:background-color .25s, color .25s;
+}
+html[data-theme="light"] body{background-image:radial-gradient(900px 500px at 80% -10%, rgba(191,154,90,.14), transparent 60%), radial-gradient(800px 600px at -10% 20%, rgba(154,79,28,.07), transparent 60%)}
+a{color:var(--gold);text-decoration:none}
+a:hover{color:var(--gold2)}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:.01em}
+.ico{width:18px;height:18px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+/* hero */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);
+  background:radial-gradient(700px 320px at 15% 10%, rgba(255,125,63,.09), transparent 65%),
+             radial-gradient(700px 400px at 85% 0%, rgba(139,122,216,.11), transparent 65%),
+             linear-gradient(180deg,var(--bg2),var(--bg))}
+.hero-inner{max-width:1080px;margin:0 auto;padding:52px 24px 40px}
+.kicker{display:flex;align-items:center;gap:10px;font:600 12px/1 ui-monospace,Menlo,monospace;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.kicker::before{content:"";width:26px;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+.hero h1{font-size:clamp(32px,5.6vw,58px);line-height:1.03;margin:16px 0 0}
+.hero h1 .big{display:block;background:linear-gradient(180deg,var(--text) 0%,var(--gold) 70%,var(--gold2) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 .small{display:block;font-size:.42em;color:var(--muted);margin-top:10px;font-family:var(--serif)}
+.lede{max-width:600px;color:var(--muted);margin:18px 0 0;font-size:16.5px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:11px;
+  border:1px solid var(--line2);color:var(--text);font-weight:600;font-size:14.5px;background:var(--panel2);transition:.16s}
+.btn:hover{border-color:var(--gold);transform:translateY(-1px)}
+.btn.primary{background:linear-gradient(180deg,rgba(217,180,92,.22),rgba(217,180,92,.08));border-color:var(--gold);color:var(--gold2)}
+.hero-art{position:absolute;right:-40px;bottom:-70px;width:380px;height:380px;opacity:.5;pointer-events:none}
+@media(max-width:820px){.hero-art{width:260px;height:260px;right:-80px;bottom:-50px;opacity:.28}}
+
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.notices{display:grid;gap:10px;margin:22px auto 0;max-width:1080px;padding:0 24px}
+.notice{display:flex;gap:12px;padding:14px 16px;border-radius:12px;border:1px solid;background:var(--panel)}
+.notice .ico{margin-top:2px}
+.notice p{margin:0;font-size:14px;color:var(--muted)}
+.notice strong{color:var(--text)}
+.notice.warn{border-color:#7a4a25;background:linear-gradient(180deg,rgba(255,125,63,.10),rgba(255,125,63,.03))}
+.notice.warn .ico{color:var(--ember)}
+.notice.info{border-color:#443a66;background:linear-gradient(180deg,rgba(139,122,216,.10),rgba(139,122,216,.03))}
+.notice.info .ico{color:var(--asc)}
+
+/* level nav */
+.levelbar{position:sticky;top:0;z-index:50;margin-top:20px;background:color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter:blur(14px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.levelbar-inner{max-width:1080px;margin:0 auto;padding:9px 24px;display:flex;align-items:center;gap:10px}
+.levels{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;flex:1;padding:2px}
+.levels::-webkit-scrollbar{display:none}
+.lv{flex:0 0 auto;min-width:38px;height:38px;padding:0 8px;border-radius:9px;border:1px solid var(--line2);
+  background:var(--panel);color:var(--muted);font:600 13px/1 ui-monospace,Menlo,monospace;cursor:pointer;transition:.14s}
+.lv:hover{color:var(--text);border-color:var(--gold)}
+.lv.active{color:#1a1206;background:linear-gradient(180deg,var(--gold2),var(--gold));border-color:var(--gold)}
+.theme{flex:0 0 auto;width:40px;height:40px;border-radius:10px;border:1px solid var(--line2);background:var(--panel);
+  color:var(--muted);cursor:pointer;display:grid;place-items:center;transition:.15s}
+.theme:hover{color:var(--gold);border-color:var(--gold)}
+.theme .ico{width:19px;height:19px}
+.theme .sun{display:none}
+html[data-theme="light"] .theme .sun{display:block}
+html[data-theme="light"] .theme .moon{display:none}
+
+main{max-width:1080px;margin:0 auto;padding:22px 24px 34px}
+
+/* card */
+.lvl{position:relative;scroll-margin-top:74px;margin-bottom:14px;border:1px solid var(--line);
+  border-radius:var(--radius);background:linear-gradient(180deg,var(--panel2),var(--panel));box-shadow:var(--shadow);overflow:hidden}
+.lvl::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(180deg,var(--gold),transparent 72%)}
+.lvl.milestone::before{background:linear-gradient(180deg,var(--ember),var(--blood))}
+.lvl-head{display:flex;gap:14px;align-items:flex-start;padding:18px 20px 12px}
+.lvl-num{flex:0 0 auto;width:50px;height:50px;display:grid;place-items:center;border-radius:12px;
+  border:1px solid var(--line2);background:var(--panel2);font:700 20px/1 ui-monospace,Menlo,monospace;color:var(--gold2)}
+.zone{display:flex;align-items:center;gap:6px;font:600 11.5px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--dim);margin-bottom:4px}
+.zone .ico{width:13px;height:13px;color:var(--gold);opacity:.85}
+.lvl h2{margin:0;font-size:20px;line-height:1.25}
+.treechip{display:inline-flex;align-items:center;gap:7px;margin-top:8px;padding:6px 10px;border-radius:8px;
+  border:1px solid rgba(94,207,155,.35);background:color-mix(in srgb, var(--gem) 8%, transparent);
+  color:var(--muted);font-size:12.5px;line-height:1.35}
+.treechip .ico{width:13px;height:13px;color:var(--gem)}
+.treechip b{color:var(--text);font-weight:600}
+.treechip.notable{border-color:rgba(232,194,122,.4);background:color-mix(in srgb, var(--notable) 10%, transparent)}
+.treechip.notable .ico,.treechip.notable b{color:var(--notable)}
+
+.lvl-body{padding:0 20px 16px}
+.grid{display:grid;grid-template-columns:1fr 1.15fr;gap:12px}
+@media(max-width:780px){.grid{grid-template-columns:1fr}}
+.block{border:1px solid var(--line);border-radius:12px;padding:13px 14px;background:color-mix(in srgb,var(--text) 1.5%,transparent)}
+.block h3{margin:0 0 9px;font:700 11px/1.2 inherit;letter-spacing:.06em;text-transform:uppercase;color:var(--gold2);
+  display:flex;align-items:center;gap:7px}
+.block h3 .ico{width:14px;height:14px;color:var(--gold)}
+.gems{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.gem{display:inline-flex;align-items:center;gap:6px;padding:6px 9px;border-radius:8px;font-size:12.5px;
+  border:1px solid var(--line2);background:var(--panel2);color:var(--text);line-height:1.2}
+.gem .tag{font:600 9.5px/1 ui-monospace,Menlo,monospace;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--muted);border-left:1px solid var(--line2);padding-left:6px}
+.gem.fire{border-color:rgba(255,125,63,.45)}
+.gem.minion{border-color:rgba(114,224,143,.35)}
+.gem.support{border-color:rgba(94,207,155,.3)}
+.block p{margin:8px 0 0;font-size:13.5px;color:var(--muted)}
+.block p:first-of-type{margin-top:0}
+.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{position:relative;padding:6px 0 6px 30px;font-size:14px;color:var(--muted);counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;left:0;top:6px;width:20px;height:20px;border-radius:6px;
+  display:grid;place-items:center;font:700 10.5px/1 ui-monospace,Menlo,monospace;color:var(--gold);
+  border:1px solid var(--line2);background:var(--panel2)}
+.steps li b{color:var(--text)}
+.gearline{margin:10px 0 0;padding-top:10px;border-top:1px dashed var(--line2);font-size:13px;color:var(--dim)}
+.gearline b{color:var(--muted)}
+
+/* tooltip */
+.tip{cursor:help;border-bottom:1px dashed color-mix(in srgb,currentColor 55%,transparent);transition:color .12s}
+.tip:hover,.tip:focus-visible{color:var(--gold2);outline:none}
+.tip.k-gem{border-color:color-mix(in srgb,var(--gem) 60%,transparent)}
+.tip.k-asc{border-color:color-mix(in srgb,var(--asc) 60%,transparent)}
+.tip.k-item{border-color:color-mix(in srgb,var(--item) 60%,transparent)}
+.tooltip{position:fixed;z-index:200;width:min(340px,calc(100vw - 24px));padding:12px 14px;border-radius:11px;
+  background:var(--tip-bg);border:1px solid var(--tip-line);box-shadow:var(--tip-shadow);pointer-events:none;
+  font-size:13px;line-height:1.5;color:var(--text);opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s}
+.tooltip.show{opacity:1;transform:none}
+.tt-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.tt-title{font:600 14.5px/1.3 var(--serif);color:var(--gold2)}
+.tt-meta{font:600 10px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.tt-desc{color:var(--muted)}
+.tooltip[data-kind="gem"] .tt-title{color:var(--gem)}
+.tooltip[data-kind="support"] .tt-title{color:#5ecf9b}
+.tooltip[data-kind="notable"] .tt-title{color:var(--notable)}
+.tooltip[data-kind="item"] .tt-title{color:var(--item)}
+.tooltip[data-kind="asc"] .tt-title{color:var(--asc)}
+.tooltip[data-kind="mech"] .tt-title{color:var(--text)}
+
+footer{border-top:1px solid var(--line);background:var(--bg2)}
+.foot{max-width:1080px;margin:0 auto;padding:24px 24px 40px;display:grid;grid-template-columns:1.3fr 1fr;gap:24px}
+@media(max-width:780px){.foot{grid-template-columns:1fr}}
+.foot h3{margin:0 0 8px;font:700 11px/1.2 inherit;letter-spacing:.08em;text-transform:uppercase;color:var(--gold2)}
+.foot p,.foot li{font-size:13px;color:var(--muted)}
+.foot ul{margin:0;padding-left:16px}
+.foot li{margin:4px 0}
+.meta{font:600 11.5px/1.7 ui-monospace,Menlo,monospace;color:var(--dim)}
+@media print{.levelbar,.hero-art,.theme{display:none} body{background:#fff;color:#000} .lvl{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c1.5 3 4 4.5 4 8a4 4 0 0 1-8 0c0-1.4.6-2.4 1.4-3.2"/><path d="M12 21a6 6 0 0 0 6-6c0-4-3-6.5-4.5-9C12 8 9 10 9 14"/></symbol>
+  <symbol id="i-skull" viewBox="0 0 24 24"><path d="M12 3a7 7 0 0 0-7 7v3l-1 2 2 1v3h12v-3l2-1-1-2v-3a7 7 0 0 0-7-7Z"/><circle cx="9.3" cy="10.5" r="1.4"/><circle cx="14.7" cy="10.5" r="1.4"/><path d="M10.5 15.5h3"/></symbol>
+  <symbol id="i-gem" viewBox="0 0 24 24"><path d="M6 4h12l3 5-9 11L3 9Z"/><path d="M3 9h18M9 4l3 16M15 4l-3 16"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-tree" viewBox="0 0 24 24"><path d="M12 22v-7"/><path d="M12 15 7 10M12 15l5-5"/><circle cx="12" cy="4" r="2"/><circle cx="5" cy="8" r="2"/><circle cx="19" cy="8" r="2"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3 2.5 20h19Z"/><path d="M12 9v5M12 17.5h.01"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4h6a3 3 0 0 1 3 3v13a3 3 0 0 0-3-3H4Z"/><path d="M20 4h-6a3 3 0 0 0-3 3v13a3 3 0 0 1 3-3h6Z"/></symbol>
+  <symbol id="i-sword" viewBox="0 0 24 24"><path d="M14 4h6v6l-9 9-6-6Z"/><path d="M5 15 3 21l6-2"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="kicker">Path of Exile 2 · 1.0 · Conquerors of Wraeclast</div>
+    <h1>
+      <span class="big">Minion Army</span>
+      <span class="small">Witch / Infernalist · уровни 1–20 · Steam Deck</span>
+    </h1>
+    <p class="lede">Короткий маршрут: что вырезать, куда идти, что надеть. Наведи на гем или нот — увидишь подсказку.</p>
+    <div class="hero-actions">
+      <a class="btn primary" href="#lvl-1"><svg class="ico"><use href="#i-arrow"/></svg>С 1 уровня</a>
+      <a class="btn" href="https://maxroll.gg/poe2/planner/pufby0g9" target="_blank" rel="noopener"><svg class="ico"><use href="#i-book"/></svg>Планировщик автора</a>
+    </div>
+  </div>
+  <svg class="hero-art" viewBox="0 0 200 200" aria-hidden="true">
+    <defs><radialGradient id="g1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff7d3f" stop-opacity=".45"/><stop offset="100%" stop-color="#ff7d3f" stop-opacity="0"/>
+    </radialGradient></defs>
+    <circle cx="100" cy="100" r="90" fill="url(#g1)"/>
+    <g fill="none" stroke="currentColor" stroke-opacity=".3" stroke-width=".8" color="#d9b45c">
+      <circle cx="100" cy="100" r="72"/><circle cx="100" cy="100" r="54"/>
+      <path d="M100 20v16M100 164v16M20 100h16M164 100h16"/>
+      <path d="M43 43l11 11M157 43l-11 11M43 157l11-11M157 157l-11-11"/>
+    </g>
+    <g fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="1.4" color="#eae3d7">
+      <path d="M100 62c10 14 22 22 22 38a22 22 0 0 1-44 0c0-16 12-24 22-38Z"/>
+      <circle cx="92" cy="100" r="2.5"/><circle cx="108" cy="100" r="2.5"/>
+    </g>
+  </svg>
+</header>
+
+<div class="notices">
+  <div class="notice warn">
+    <svg class="ico"><use href="#i-warn"/></svg>
+    <p><strong>Volcano багнут на старте 1.0</strong> — кастуется дольше. Пока призывай <span class="tip k-gem" data-tip="ragingspirits">Raging Spirits</span> через <span class="tip k-gem" data-tip="flamewall">Flame Wall</span> и не поднимай её выше 5 уровня.</p>
+  </div>
+  <div class="notice info">
+    <svg class="ico"><use href="#i-book"/></svg>
+    <p><strong>Гайд-источник ещё правят.</strong> Дерево и гемы взяты из билд-файла автора 12.12.2026; если что-то поменяется — обновлю страницу.</p>
+  </div>
+</div>
+
+<nav class="levelbar" aria-label="Уровни">
+  <div class="levelbar-inner">
+    <div class="levels" id="levels"></div>
+    <button class="theme" id="theme" aria-label="Переключить тему" title="Светлая / тёмная тема">
+      <svg class="ico moon"><use href="#i-moon"/></svg>
+      <svg class="ico sun"><use href="#i-sun"/></svg>
+    </button>
+  </div>
+</nav>
+
+<main id="main"></main>
+
+<footer>
+  <div class="foot">
+    <div>
+      <h3>Источники</h3>
+      <ul>
+        <li><a href="https://maxroll.gg/poe2/build-guides/minion-army-infernalist-build-guide" target="_blank" rel="noopener">Maxroll — Minion Army Infernalist Build Guide</a> (12.12.2026)</li>
+        <li><a href="https://maxroll.gg/poe2/planner/pufby0g9" target="_blank" rel="noopener">Maxroll PoE2Planner</a> — деревья Campaign / Early / Mid / Late и gem-сетапы</li>
+        <li><a href="https://maxroll.gg/poe2/build-guides/lightning-arrow-deadeye-leveling-build-guide" target="_blank" rel="noopener">Maxroll — 1.0 leveling</a> (чекпоинты зон Акта 1–2)</li>
+      </ul>
+      <p class="meta">Собрано 12.12.2026 · 1–20 · Act 1 → Act 2</p>
+    </div>
+    <div>
+      <h3>Точность</h3>
+      <p>Дерево — точный порядок узлов из билд-файла. Уровни 1–10 по зонам — ориентир; 11–20 — зоны Act 1–2 с чекпоинтами 14/16/22. Уровень персонажа плавает ±2 в зависимости от зачистки.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="tooltip" id="tooltip" role="tooltip" aria-hidden="true">
+  <div class="tt-head"><span class="tt-title"></span><span class="tt-meta"></span></div>
+  <div class="tt-desc"></div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- data ---------- */
+  var TIPS = {
+    volcano:{t:"Volcano",m:"Skill Gem · Fire",k:"gem",d:"Создаёт вулкан, который извергается и призывает Raging Spirits. На старте 1.0 каст дольше заявленного — временно заменяй Flame Wall."},
+    flamewall:{t:"Flame Wall",m:"Skill Gem · Fire",k:"gem",d:"Стена пламени: поджигает врагов и снаряды, временно призывает Raging Spirits вместо багнутого Volcano. Не поднимай выше 5 уровня."},
+    contagion:{t:"Contagion",m:"Skill Gem · Chaos",k:"gem",d:"Зараза: урон со временем, перекидывается на соседей. Нужна только до Raging Spirits."},
+    ragingspirits:{t:"Raging Spirits",m:"Skill Gem · Minion",k:"gem",d:"Огненные духи, призываются кастом огня (Volcano/Flame Wall). На боссе держи до 10 одновременно."},
+    arsonist:{t:"Skeletal Arsonist",m:"Skill Gem · Minion",k:"gem",d:"Скелет-гранатомётчик. Основной урон армии до конца 3 акта."},
+    warrior:{t:"Skeletal Warrior",m:"Skill Gem · Minion",k:"gem",d:"Два бесплатных воина со скипетра. Активируй их в панели скиллов."},
+    sniper:{t:"Skeletal Sniper",m:"Skill Gem · Minion",k:"gem",d:"Дальний скелет с командным скиллом по площади. Стоит в Act 1-сетапе планировщика."},
+    frostbomb:{t:"Frost Bomb",m:"Skill Gem · Cold",k:"gem",d:"Бомба с Exposure: снижает холодостойкость цели, миньоны бьют сильнее."},
+    unearth:{t:"Unearth",m:"Skill Gem · Spell",k:"gem",d:"Поднимает костяных миньонов из трупов."},
+    ew:{t:"Elemental Weakness",m:"Skill Gem · Curse",k:"gem",d:"Проклятие: снижает все сопротивления цели."},
+    pain:{t:"Pain Offering",m:"Skill Gem · Minion",k:"gem",d:"Жертвует миньоном, давая армии бафф урона."},
+    ravenous:{t:"Ravenous Swarm",m:"Skill Gem · Minion",k:"gem",d:"Стая насекомых. Берётся, если есть лишний Spirit."},
+    overabundance:{t:"Overabundance I",m:"Support Gem",k:"support",d:"Даёт умению дополнительный заряд. Первый саппорт — в Volcano."},
+    lastgasp:{t:"Last Gasp",m:"Support Gem",k:"support",d:"Миньон наносит урон напоследок при смерти. В Raging Spirits."},
+    rapid:{t:"Rapid Attacks I",m:"Support Gem",k:"support",d:"Быстрее атаки. В Raging Spirits."},
+    splash:{t:"Minion Splash I",m:"Support Gem",k:"support",d:"Атаки миньонов бьют по площади."},
+    arcane:{t:"Arcane Surge",m:"Support Gem",k:"support",d:"Даёт Arcane Surge при трате маны — решает ману в кампании."},
+    demon:{t:"Demon Magus",m:"Ascendancy · Infernalist",k:"asc",d:"Первый нот: призывает демона, который сам кастует вложенные спеллы. Берётся на первой триале (2 очка)."},
+    hellhound:{t:"Loyal Hellhound",m:"Ascendancy · Infernalist",k:"asc",d:"Второй нот: боевая гончая. Берётся на второй триале."},
+    rawpower:{t:"Raw Power",m:"Passive · Notable",k:"notable",d:"+20% Spell Damage, +10 Intelligence."},
+    elemforce:{t:"Elemental Force",m:"Passive · Notable",k:"notable",d:"+20% Elemental Damage, +3% ко всем сопротивлениям."},
+    lead:{t:"Emboldening Lead",m:"Passive · Notable",k:"notable",d:"+30% урона миньонов по недавно ударенным врагам."},
+    openmind:{t:"Open Mind",m:"Passive · Notable",k:"notable",d:"+25% скорости регенерации маны."},
+    spirit:{t:"Spirit",m:"Resource",k:"mech",d:"Лимит миньонов. Больше Spirit — больше армия."},
+    jeweller:{t:"Lesser Jeweller's Orb",m:"Currency",k:"item",d:"Добавляет сокет в умение. Первый — в Raging Spirits."},
+    artificer:{t:"Artificer's Orb",m:"Currency",k:"item",d:"Добавляет сокет в предмет под руну."},
+    dousing:{t:"Dousing Charm",m:"Charm",k:"item",d:"Снимает поджиг. Нужен, когда элементалка начинает жечь."}
+  };
+
+  /* ---------- levels / cards ---------- */
+  var LEVELS = [
+    {n:1, zone:"Act 1 · Clearfell → Mud Burrow", title:"Скелет и два гема", tree:"Spell Damage +10%",
+     gems:[["warrior","со скипетра","minion"],["flamewall","осн.","fire"],["contagion","временно",""],["overabundance","саппорт","support"]],
+     steps:["Активируй <b>Skeletal Warrior</b> в панели скиллов — без этого он не выйдет.",
+            "Вырежи <b>Flame Wall</b> и <b>Contagion</b> (Volcano пока не бери — багнут).",
+            "Первый Uncut Support Gem → <b>Overabundance I</b> в Flame Wall.",
+            "Убей <b>Bloated Miller</b> и <b>Beira</b>: съешь голову волка — +10% к холоду."],
+     gear:"Скипетр — главное: ищи «+ к уровню минion-скиллов». Ботинки на скорость — как выпадут."},
+
+    {n:2, zone:"Act 1 · Mud Burrow → Grelwood", title:"Devourer и первый саппорт", tree:"Spell Damage +10%",
+     gems:[["frostbomb","дебафф",""],["flamewall","≤5 ур.","fire"]],
+     steps:["Убей <b>The Devourer</b>.",
+            "Пройди <b>Grelwood</b>, убей <b>Areagne</b> — забери саппорт-гем.",
+            "Опционально: <b>Grim Tangle</b> → Ervig за ещё одним Uncut Support Gem.",
+            "Дальше — Red Vale."],
+     gear:""},
+
+    {n:3, zone:"Act 1 · Red Vale", title:"Rust King → Arsonist", tree:"Spell Damage +8%",
+     gems:[["arsonist","осн. урон","minion"],["flamewall","≤5 ур.","fire"]],
+     steps:["Убей <b>The Rust King</b>, забери Uncut Skill Gem (Level 3).",
+            "Вырежи <b>Skeletal Arsonist</b>.",
+            "Убери лишнего воина и поставь <b>двух Arsonist</b>.",
+            "Дальше — Cemetery of the Eternals."],
+     gear:""},
+
+    {n:4, zone:"Act 1 · Cemetery of the Eternals", title:"Бесплатное кольцо", tree:"Spell Damage +8%",
+     gems:[["arsonist","×2","minion"],["frostbomb","Exposure",""]],
+     steps:["Найди <b>Ancient Ruin</b> — саркофаг даёт гарантированное кольцо.",
+            "Зачисти <b>Tomb of the Consort</b>.",
+            "Опционально: <b>Haunted Treasure</b> — ещё саппорт-гем.",
+            "Дальше — Mausoleum."],
+     gear:""},
+
+    {n:5, zone:"Act 1 · Mausoleum → Cemetery", title:"Draven и Lachlann", tree:"Raw Power — нота", notable:true,
+     gems:[["arsonist","×2","minion"]],
+     steps:["Убей <b>Asinia</b> в Tomb of the Consort.",
+            "Убей <b>Draven</b> в Mausoleum.",
+            "Опционально: <b>Forgotten Riches</b> — золото и рарки.",
+            "Вернись в Cemetery, убей <b>Lachlann</b>."],
+     gear:"Пора проверить ботинки на движение и кольца на резисты."},
+
+    {n:6, zone:"Act 1 · Hunting Grounds", title:"Crowbell: 2 очка второго набора", tree:"Elemental Damage +8%",
+     gems:[["arsonist","×2","minion"]],
+     steps:["Убей <b>The Crowbell</b> → 2 очка пассивок второго набора оружия.",
+            "Потрать их во второй набор — под баффы и курсы.",
+            "Возьми waypoint <b>Freythorn</b>, но не зачищай его сейчас.",
+            "Иди в <b>Ogham Farmlands</b>."],
+     gear:""},
+
+    {n:7, zone:"Act 1 · Ogham Farmlands", title:"Проверка экипировки", tree:"Elemental Damage +10%",
+     gems:[["arsonist","×2","minion"],["frostbomb","Exposure",""]],
+     steps:["Обойди вендоров: скипетр с +минion-скиллами, амулет, кольца.",
+            "Резисты и жизнь — раньше урона.",
+            "Пофарми зону, если отстаёшь по уровню.",
+            "Дальше — Ogham Village."],
+     gear:"Фляги меняй на лучшие из найденных; Greater будут на 10-м."},
+
+    {n:8, zone:"Act 1 · Ogham Farmlands", title:"Лютня Уны: ещё 2 очка", tree:"Elemental Force — нота", notable:true,
+     gems:[["arsonist","×2","minion"]],
+     steps:["Найди <b>Una's Lute</b>.",
+            "Верни лютню <b>Una</b> в город → 2 очка второго набора.",
+            "Следи, чтобы <span class=\"tip k-mech\" data-tip=\"spirit\">Spirit</span> был забит, но оставь запас под Raging Spirits.",
+            "Дальше — Ogham Village."],
+     gear:""},
+
+    {n:9, zone:"Act 1 · Ogham Village", title:"Renly, руны и Палач", tree:"Elemental Damage +10%",
+     gems:[["arsonist","×2","minion"],["frostbomb","Exposure",""]],
+     steps:["Найди <b>Renly's Smithing Tools</b> → руна и <span class=\"tip k-item\" data-tip=\"artificer\">Artificer's Orb</span>.",
+            "Поговори с Renly: откроется Salvage Bench.",
+            "Убей <b>The Executioner</b>.",
+            "Забери у Leitis Uncut Skill Gem (Level 5)."],
+     gear:""},
+
+    {n:10, zone:"Act 1 · Freythorn", title:"Raging Spirits — главный апгрейд", tree:"Elemental Damage +8%", milestone:true,
+     gems:[["ragingspirits","ключевой","fire"],["lastgasp","в спириты","support"],["rapid","в спириты","support"]],
+     steps:["Вернись в <b>Freythorn</b>, пройди 3 ритуала.",
+            "Убей <b>The King in the Mists</b>, съешь Gembloom Skull.",
+            "Возьми <b>Raging Spirits</b> из Uncut Spirit Gem (Level 4).",
+            "Активируй бафф (ПКМ по иконке), посади <b>Last Gasp</b> и <b>Rapid Attacks I</b>.",
+            "Выкинь Contagion. Обнови фляги на Greater."],
+     gear:"На боссе держи до 10 духов одновременно — обновляй Flame Wall."},
+
+    {n:11, zone:"Act 1 · Manor Ramparts", title:"Последний отрезок Акта 1", tree:"Attribute (+Int)",
+     gems:[["ragingspirits","10 на боссе","fire"],["arsonist","×2","minion"]],
+     steps:["Опционально: <b>Gallows</b> — ещё один саппорт-гем.",
+            "Проверь чармы и резисты перед финалом акта.",
+            "Дальше — Ogham Manor."],
+     gear:""},
+
+    {n:12, zone:"Act 1 · Ogham Manor", title:"Candlemass и Count Geonor", tree:"Attribute (+Int)", milestone:true,
+     gems:[["ragingspirits","10 на боссе","fire"]],
+     steps:["Убей <b>Candlemass</b>, съешь эссенцию: +20 к максимуму жизни.",
+            "Убей <b>Count Geonor</b> — конец Акта 1 (≈14 уровень).",
+            "Перед боссом поставь Sapphire Charm, если есть."],
+     gear:"К этому моменту резисты — не ниже 40–50%, иначе ваншоты."},
+
+    {n:13, zone:"Act 2 · Mawdun Quarry", title:"Начало Акта 2", tree:"Spell and Minion Damage", level:"≈16",
+     gems:[["ragingspirits","осн.","fire"],["arsonist","×2","minion"]],
+     steps:["Найди <b>Faridun War Cache</b> → Artificer's Orb.",
+            "Пофарми зону, если не хватает уровня.",
+            "Перед <b>Rudja</b> поставь Ruby Charm.",
+            "Обнови фляги на Grand."],
+     gear:""},
+
+    {n:14, zone:"Act 2 · Traitor's Passage", title:"Balbala и Djinn Barya", tree:"Spell and Minion Damage",
+     gems:[["ragingspirits","осн.","fire"],["unearth","трупы",""]],
+     steps:["Убей <b>Balbala</b> — получишь <b>Djinn Barya</b> для асенданси.",
+            "Первую триалу можно пройти сейчас, если уверен, или позже.",
+            "Дальше — Bone Pits."],
+     gear:""},
+
+    {n:15, zone:"Act 2 · Bone Pits", title:"Реликвия Солнечного клана", tree:"Emboldening Lead — нота", notable:true,
+     gems:[["ew","проклятие",""],["pain","бафф армии",""]],
+     steps:["Убей гиен и забери <b>Sun Clan Relic</b>.",
+            "Добавь <b>Elemental Weakness</b> и <b>Pain Offering</b> по сет-апу Act 2 & 3.",
+            "Дальше — Keth."],
+     gear:""},
+
+    {n:16, zone:"Act 2 · Keth", title:"Kabala: ещё 2 очка", tree:"Mana Regeneration",
+     gems:[["ragingspirits","осн.","fire"],["ew","проклятие",""]],
+     steps:["Убей <b>Kabala, Constrictor Queen</b> → 2 очка второго набора.",
+            "Собери <b>Kabala Clan Relic</b> со змей.",
+            "Дальше — Buried Shrines."],
+     gear:""},
+
+    {n:17, zone:"Act 2 · Buried Shrines", title:"Первый сокет и кольца", tree:"Open Mind — нота", notable:true,
+     gems:[["ragingspirits","+сокет","fire"],["ravenous","если есть Spirit","minion"]],
+     steps:["Опционально: <b>Elemental Shrine</b> — магическое кольцо на выбор.",
+            "Первый <span class=\"tip k-item\" data-tip=\"jeweller\">Lesser Jeweller's Orb</span> → в <b>Raging Spirits</b>.",
+            "Лишний Spirit — на <b>Ravenous Swarm</b>, если поднимется.",
+            "Дальше — Valley of the Titans."],
+     gear:""},
+
+    {n:18, zone:"Act 2 · Valley of the Titans", title:"Алтарь с двумя реликвиями", tree:"Attribute (+Int)",
+     gems:[["ragingspirits","осн.","fire"],["arsonist","×2","minion"]],
+     steps:["Найди waypoint и поставь <b>Sun Clan</b> + <b>Kabala</b> реликвии в алтарь.",
+            "Выбери: +1 слот чарма или +30% зарядов/длительности.",
+            "Дальше — Titan Grotto."],
+     gear:""},
+
+    {n:19, zone:"Act 2 · Titan Grotto → Deshar", title:"Руна и ещё 2 очка", tree:"Attribute (+Int)",
+     gems:[["ragingspirits","осн.","fire"]],
+     steps:["Опционально: <b>Titan's Sword</b> — гарантированная Lesser Rune.",
+            "В Deshar найди <b>Fallen Dekhara</b> → 2 очка второго набора.",
+            "Опционально: <b>The Unremembered</b> → Artificer's Orb."],
+     gear:""},
+
+    {n:20, zone:"Act 2 · Trial of Sekhemas", title:"Demon Magus — первый асенданси", tree:"Attribute (+Int)", milestone:true, level:"≈20–22",
+     gems:[["demon","первый нот","asc"],["ragingspirits","осн.","fire"],["lastgasp","в спириты","support"]],
+     steps:["Пройди <b>Trial of Sekhemas</b> с Djinn Barya.",
+            "2 очка асенданси → <b>Demon Magus</b>.",
+            "Вложи в демона <b>Entangle</b> и <b>Thunderstorm</b> (так в гайде на 12.12).",
+            "Дальше — Dreadnought и Jamanra."],
+     gear:"После демона игра меняется: он сам кастует, тебе остаётся ходить и обновлять спиритов."}
+  ];
+
+  var ico = function(id){ return '<svg class="ico"><use href="#i-'+id+'"/></svg>'; };
+
+  function gemChip(g){
+    var name=g[0], tag=g[1], cls=g[2]||"";
+    var t=TIPS[g[0]]||{t:name,m:"",k:"gem",d:""};
+    var kind = t.k==="support"?"support":(t.k==="asc"?"asc":(t.k==="item"?"item":"gem"));
+    var clsMap={gem:"",minion:"minion",fire:"fire",support:"support",asc:"asc",item:"item"};
+    return '<li class="gem '+clsMap[cls]+'"><span class="tip k-'+kind+'" data-tip="'+g[0]+'">'+t.t+'</span>'+
+      (tag?'<span class="tag">'+tag+'</span>':'')+'</li>';
+  }
+
+  var main=document.getElementById("main");
+  var nav=document.getElementById("levels");
+  var html="", navHtml="";
+
+  LEVELS.forEach(function(L){
+    var id="lvl-"+L.n;
+    navHtml+='<button class="lv" data-target="'+id+'">'+L.n+'</button>';
+    html+='<article class="lvl'+(L.milestone?" milestone":"")+'" id="'+id+'" data-level="'+L.n+'">'+
+      '<div class="lvl-head"><div class="lvl-num">'+L.n+'</div><div>'+
+        '<div class="zone">'+ico("pin")+L.zone+(L.level?' · '+L.level:'')+'</div>'+
+        '<h2>'+L.title+'</h2>'+
+        '<div class="treechip'+(L.notable?" notable":"")+'">'+ico("tree")+'<span><b>Дерево:</b> '+L.tree+'</span></div>'+
+      '</div></div>'+
+      '<div class="lvl-body"><div class="grid">'+
+        '<section class="block"><h3>'+ico("gem")+'Гемы</h3><ul class="gems">'+L.gems.map(gemChip).join("")+'</ul></section>'+
+        '<section class="block"><h3>'+ico("sword")+'Что делать</h3><ol class="steps">'+L.steps.map(function(s){return "<li>"+s+"</li>";}).join("")+'</ol></section>'+
+      '</div>'+(L.gear?'<p class="gearline"><b>Шмот:</b> '+L.gear+'</p>':'')+'</div></article>';
+  });
+
+  main.innerHTML=html;
+  nav.innerHTML=navHtml;
+
+  /* ---------- theme ---------- */
+  var THEME_KEY="poe2_theme_minion";
+  var savedTheme=null;
+  try{ savedTheme=localStorage.getItem(THEME_KEY); }catch(e){}
+  if(savedTheme==="light"||savedTheme==="dark"){ document.documentElement.dataset.theme=savedTheme; }
+  document.getElementById("theme").addEventListener("click",function(){
+    var next=document.documentElement.dataset.theme==="light"?"dark":"light";
+    document.documentElement.dataset.theme=next;
+    try{ localStorage.setItem(THEME_KEY,next); }catch(e){}
+    var meta=document.querySelector('meta[name="theme-color"]');
+    if(meta) meta.content=next==="light"?"#f6f1e7":"#0a090c";
+  });
+
+  /* ---------- tooltip ---------- */
+  var tip=document.getElementById("tooltip");
+  var ttTitle=tip.querySelector(".tt-title");
+  var ttMeta=tip.querySelector(".tt-meta");
+  var ttDesc=tip.querySelector(".tt-desc");
+  var current=null;
+
+  function place(el){
+    var r=el.getBoundingClientRect();
+    var tw=tip.offsetWidth, th=tip.offsetHeight;
+    var x=r.left+r.width/2-tw/2;
+    x=Math.max(12,Math.min(x,window.innerWidth-tw-12));
+    var y=r.bottom+10;
+    if(y+th>window.innerHeight-12){ y=r.top-th-10; }
+    if(y<12) y=12;
+    tip.style.left=x+"px";
+    tip.style.top=y+"px";
+  }
+
+  function show(el){
+    var d=TIPS[el.dataset.tip];
+    if(!d) return;
+    current=el;
+    ttTitle.textContent=d.t;
+    ttMeta.textContent=d.m;
+    ttDesc.textContent=d.d;
+    tip.dataset.kind=d.k;
+    tip.classList.add("show");
+    tip.setAttribute("aria-hidden","false");
+    place(el);
+  }
+
+  function hide(){
+    current=null;
+    tip.classList.remove("show");
+    tip.setAttribute("aria-hidden","true");
+  }
+
+  function bind(el){
+    el.addEventListener("mouseenter",function(){ show(el); });
+    el.addEventListener("mouseleave",hide);
+    el.addEventListener("focus",function(){ show(el); });
+    el.addEventListener("blur",hide);
+    el.addEventListener("click",function(e){
+      if(window.matchMedia("(hover: none)").matches){
+        e.preventDefault();
+        if(current===el){ hide(); } else { show(el); }
+      }
+    });
+  }
+
+  document.querySelectorAll(".tip").forEach(bind);
+  window.addEventListener("scroll",hide,{passive:true});
+  window.addEventListener("resize",function(){ if(current) place(current); });
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape") hide(); });
+
+  /* ---------- nav / scrollspy ---------- */
+  document.querySelectorAll(".lv").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var el=document.getElementById(btn.dataset.target);
+      if(el) el.scrollIntoView({behavior:"smooth",block:"start"});
+    });
+  });
+
+  var cards=Array.prototype.slice.call(document.querySelectorAll(".lvl"));
+  var navButtons=Array.prototype.slice.call(document.querySelectorAll(".lv"));
+
+  function setActive(id){
+    var activeBtn=null;
+    navButtons.forEach(function(b){
+      var on=b.dataset.target===id;
+      b.classList.toggle("active",on);
+      if(on) activeBtn=b;
+    });
+    if(activeBtn && activeBtn.scrollIntoView){
+      var rect=activeBtn.getBoundingClientRect();
+      if(rect.left<0||rect.right>window.innerWidth){
+        activeBtn.scrollIntoView({inline:"center",block:"nearest"});
+      }
+    }
+  }
+
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting) setActive(e.target.id);
+      });
+    },{rootMargin:"-42% 0px -52% 0px",threshold:0});
+    cards.forEach(function(c){ io.observe(c); });
+  }
+
+  window.addEventListener("scroll",function(){
+    if(window.innerHeight+window.scrollY >= document.documentElement.scrollHeight-80 && cards.length){
+      setActive(cards[cards.length-1].id);
+    }
+  },{passive:true});
+})();
+</script>
+</body>
+</html>
